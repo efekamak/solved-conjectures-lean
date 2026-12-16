@@ -1,0 +1,54 @@
+# Lean 4 proofs of four results from Cinna Davis's *solved-conjectures*
+
+This repository contains complete Lean 4 + Mathlib proofs of four results that are listed in
+[1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) (read at commit
+`ed71428`, 2026-12-14) with a written proof but no Lean proof.
+
+| File | Result | Main theorem |
+|---|---|---|
+| `SolvedConjectures/TuzOneOmission.lean` | Tengely–Ulas–Zygadło: solutions of the Erdős–Graham equation that omit exactly one index | `tuz_one_omission` |
+| `SolvedConjectures/TuzLastIndex.lean` | Tengely–Ulas–Zygadło: the largest index of a k-term solution is at most 2^(k+1) − 2, reached only by the consecutive solution | `tuz_last_index` |
+| `SolvedConjectures/TuzNonconsecutive.lean` | Tengely–Ulas–Zygadło: for k ≥ 4, a nonconsecutive solution has 5M ≤ 2^(k+2) + 6, with the equality case characterised | `tuz_nonconsecutive` |
+| `SolvedConjectures/EventualComplements.lean` | van Doorn–Liu–Tang, Question 5.1: eventual unique representation forces a finite liminf of A(n)B(n) − n | `eventual_complements` |
+
+The Erdős–Graham equation is n / 2^n = Σ_{a ∈ A} a / 2^a. The three Tengely–Ulas–Zygadło statements follow
+Sections 1 and 3 of `results/tengely-ulas-zygadlo/PROOF.md` in the source repository; the additive-complements
+statement follows `results/eventual-additive-complements/PROOF.md`. Each file starts with a docstring that states
+the result in words and notes how it was formalised.
+
+## Notes on the statements
+
+- `tuz_nonconsecutive` covers **every** k ≥ 4. The written source proves k ≥ 8 and takes 4 ≤ k ≤ 7 from the
+  published lists of solutions; the Lean proof uses a different argument that needs no table.
+- `eventual_complements` splits the finite liminf into two parts: A(n)B(n) − n is bounded below for all n, and
+  A(n)B(n) − n ≤ C for infinitely many n. A(n) counts members of A up to n inclusive.
+- The files contain no `sorry`, no `axiom` and no `native_decide`.
+
+## Checking the proofs
+
+```
+lake exe cache get
+lake build
+lake env lean SolvedConjectures/Axioms.lean
+```
+
+`lake build` must finish with no errors. `Axioms.lean` prints the axioms each main theorem depends on; they
+should be only `propext`, `Classical.choice` and `Quot.sound`.
+
+## How these proofs were made
+
+The proofs were produced with AI assistance and checked by Lean. Most lemmas were filled automatically by an
+LLM-driven prover built on Claude Code; the hardest steps (the block-splitting lemma for additive complements and
+the core bound for nonconsecutive solutions) needed a new proof route found with Claude and were then completed
+the same way. The statements were written by hand from the source and checked against it. Correctness rests only
+on Lean's kernel, not on the process.
+
+## Sources
+
+- C. Davis, *solved-conjectures*, https://github.com/1337isnot1337/solved-conjectures, commit `ed71428`.
+- Tengely, Ulas, Zygadło, *On a Diophantine equation of Erdős and Graham*, arXiv:2008.01501.
+- van Doorn, Liu, Tang, *On almost perfect additive complements*, arXiv:2610.35027.
+
+## License
+
+Apache License 2.0, see `LICENSE`.

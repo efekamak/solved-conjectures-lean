@@ -1,0 +1,12 @@
+name = "solved_conjectures_lean"
+version = "0.1.0"
+defaultTargets = ["SolvedConjectures"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0c200c9b54fe785fbaeea52be8f47c60245788bc"
+
+[[lean_lib]]
+name = "SolvedConjectures"
+globs = ["SolvedConjectures.+"]
