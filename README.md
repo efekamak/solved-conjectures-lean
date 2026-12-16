@@ -1,8 +1,22 @@
-# Lean 4 proofs of four results from Cinna Davis's *solved-conjectures*
+# solved-conjectures-lean
 
-This repository contains complete Lean 4 + Mathlib proofs of four results that are listed in
-[1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) (read at commit
-`ed71428`, 2026-12-14) with a written proof but no Lean proof.
+Machine-checked Lean 4 + Mathlib proofs of four number-theory results.
+
+**Formalization by efekamak, December 2026.** As of 2026-12-16 none of these four results had a Lean proof
+anywhere we could find: the source list marks all four as "no Lean", and the written proofs were not
+independently reviewed. These files close that gap, and Lean's kernel checks every step.
+
+What is new here:
+
+- Complete Lean proofs of all four results, with no `sorry`, `axiom` or `native_decide`.
+- `tuz_nonconsecutive` is proved for **every** k ≥ 4 by a new argument. The written proof only covers k ≥ 8 and
+  takes 4 ≤ k ≤ 7 from tables of computed solutions; the Lean proof needs no table.
+- The key block-splitting step for additive complements is proved by a route that splits it into 35 small,
+  checkable lemmas.
+
+The results were collected in Cinna Davis's
+[solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) (commit `ed71428`), which gives
+written proofs but no Lean.
 
 | File | Result | Main theorem |
 |---|---|---|
