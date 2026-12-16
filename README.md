@@ -1,10 +1,10 @@
 # solved-conjectures-lean
 
-[![Lean build](https://github.com/efekamak/solved-conjectures-lean/actions/workflows/build.yml/badge.svg)](https://github.com/efekamak/solved-conjectures-lean/actions/workflows/build.yml)
+[![Lean build](https://github.com/efekamak/solved-conjectures-lean/actions/workflows/build.yml/badge.svg)](https://github.com/efekamak/solved-conjectures-lean/actions/workflows/build.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25265691.svg)](https://doi.org/10.5281/zenodo.25265691)
 
 Machine-checked Lean 4 + Mathlib proofs of four number-theory results.
 
-**Formalization by efekamak, December 2026.** As of 2026-12-16 none of these four results had a Lean proof
+**Formalization by efekamak, 16 December 2026.** As of 2026-12-16 none of these four results had a Lean proof
 anywhere we could find: the source list marks all four as "no Lean", and the written proofs were not
 independently reviewed. These files close that gap, and Lean's kernel checks every step.
 
@@ -66,7 +66,7 @@ on Lean's kernel, not on the process.
 
 ## Citing
 
-See `CITATION.cff`, or use GitHub's "Cite this repository" button. Contact: efekamak.ai@gmail.com.
+DOI: [10.5281/zenodo.25265691](https://doi.org/10.5281/zenodo.25265691) (all versions; v1.0.0 is 10.5281/zenodo.25265692). See also `CITATION.cff` or GitHub's "Cite this repository" button. Contact: efekamak.ai@gmail.com.
 
 ## License
 

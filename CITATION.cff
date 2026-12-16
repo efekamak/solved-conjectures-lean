@@ -6,6 +6,7 @@ authors:
     email: efekamak.ai@gmail.com
 date-released: 2026-12-16
 version: 1.0.0
+doi: 10.5281/zenodo.25265691
 repository-code: "https://github.com/efekamak/solved-conjectures-lean"
 license: Apache-2.0
 keywords:
