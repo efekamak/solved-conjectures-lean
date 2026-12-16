@@ -1,0 +1,20 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: "--log-level=info"
+      - name: Fail on sorry
+        run: |
+          if grep -rn "sorry" SolvedConjectures/; then echo "found sorry"; exit 1; fi
+      - name: Print axioms
+        run: lake env lean SolvedConjectures/Axioms.lean

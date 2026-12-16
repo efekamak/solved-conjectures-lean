@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these formal proofs, please cite them as below."
+title: "solved-conjectures-lean: Lean 4 proofs of four number-theory results"
+authors:
+  - alias: efekamak
+    email: efekamak.ai@gmail.com
+date-released: 2026-12-16
+version: 1.0.0
+repository-code: "https://github.com/efekamak/solved-conjectures-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - Erdős–Graham equation
+  - additive complements

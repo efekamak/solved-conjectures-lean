@@ -1,5 +1,7 @@
 # solved-conjectures-lean
 
+[![Lean build](https://github.com/efekamak/solved-conjectures-lean/actions/workflows/build.yml/badge.svg)](https://github.com/efekamak/solved-conjectures-lean/actions/workflows/build.yml)
+
 Machine-checked Lean 4 + Mathlib proofs of four number-theory results.
 
 **Formalization by efekamak, December 2026.** As of 2026-12-16 none of these four results had a Lean proof
@@ -32,11 +34,10 @@ the result in words and notes how it was formalised.
 
 ## Notes on the statements
 
-- `tuz_nonconsecutive` covers **every** k ≥ 4. The written source proves k ≥ 8 and takes 4 ≤ k ≤ 7 from the
-  published lists of solutions; the Lean proof uses a different argument that needs no table.
 - `eventual_complements` splits the finite liminf into two parts: A(n)B(n) − n is bounded below for all n, and
   A(n)B(n) − n ≤ C for infinitely many n. A(n) counts members of A up to n inclusive.
-- The files contain no `sorry`, no `axiom` and no `native_decide`.
+- The Tengely–Ulas–Zygadło files do not assume a > n for the indices; the source derives it, and the Lean statements
+  do not need it as a hypothesis.
 
 ## Checking the proofs
 
@@ -62,6 +63,10 @@ on Lean's kernel, not on the process.
 - C. Davis, *solved-conjectures*, https://github.com/1337isnot1337/solved-conjectures, commit `ed71428`.
 - Tengely, Ulas, Zygadło, *On a Diophantine equation of Erdős and Graham*, arXiv:2008.01501.
 - van Doorn, Liu, Tang, *On almost perfect additive complements*, arXiv:2610.35027.
+
+## Citing
+
+See `CITATION.cff`, or use GitHub's "Cite this repository" button. Contact: efekamak.ai@gmail.com.
 
 ## License
 
